@@ -1,0 +1,53 @@
+{
+  "name": "claude-ds-monitor",
+  "displayName": "Claude Code DeepSeek Monitor",
+  "description": "DeepSeek API 优化的 Claude Code 用量监控 — 实时显示 token 消耗、费用、缓存命中率",
+  "version": "1.0.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claude-ds-monitor.refresh",
+        "title": "Claude DS: 刷新用量"
+      },
+      {
+        "command": "claude-ds-monitor.showDetail",
+        "title": "Claude DS: 显示详细用量"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Code DeepSeek Monitor",
+      "properties": {
+        "claudeDSMonitor.autoRefreshSeconds": {
+          "type": "number",
+          "default": 30,
+          "minimum": 10,
+          "maximum": 300,
+          "description": "自动刷新间隔（秒）"
+        },
+        "claudeDSMonitor.inputPricePerMTok": {
+          "type": "number",
+          "default": 0.27,
+          "description": "DeepSeek input 价格 ($/1M tokens)"
+        },
+        "claudeDSMonitor.outputPricePerMTok": {
+          "type": "number",
+          "default": 1.10,
+          "description": "DeepSeek output 价格 ($/1M tokens)"
+        },
+        "claudeDSMonitor.cacheReadPricePerMTok": {
+          "type": "number",
+          "default": 0.07,
+          "description": "DeepSeek cache read 价格 ($/1M tokens)"
+        }
+      }
+    }
+  }
+}
